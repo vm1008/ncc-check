@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCC Home Designer</title>
+  <style>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --pass: #15803d;
+  --pass-bg: #dcfce7;
+  --fail: #b91c1c;
+  --fail-bg: #fee2e2;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 2rem;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+.logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 2px rgba(29, 78, 216, 0.2));
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+/* Project bar */
+.project-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+
+.stats {
+  display: flex;
+  gap: 1.25rem;
+  margin-left: auto;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-val {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat-lbl {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--muted);
+  transition: all 0.15s;
+}
+
+.tab:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+  font-weight: 600;
+}
+
+/* Forms */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.field-sm {
+  max-width: 100px;
+}
+
+.field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field input,
+.field select,
+textarea {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background: white;
+}
+
+.field input:focus,
+.field select:focus,
+textarea:focus {
+  outline: 2px solid #93c5fd;
+  border-color: var(--primary);
+}
+
+.field input.computed {
+  background: #f8fafc;
+  color: var(--muted);
+}
+
+.field-sm select,
+.field-sm input {
+  width: 100%;
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.intro {
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-size: 0.95rem;
+  margin: 1.25rem 0 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--primary);
+}
+
+/* Buttons */
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  background: #f8fafc;
+}
+
+.btn-sm {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: var(--muted);
+  padding: 0 0.35rem;
+  line-height: 1;
+}
+
+.btn-icon:hover:not(:disabled) {
+  color: var(--fail);
+}
+
+.btn-icon:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Badge */
+.badge {
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-pass {
+  background: var(--pass-bg);
+  color: var(--pass);
+}
+
+.badge-fail {
+  background: var(--fail-bg);
+  color: var(--fail);
+}
+
+/* Layout split */
+.layout-split {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .layout-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Space list */
+.spaces {
+  list-style: none;
+}
+
+.space-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  margin-bottom: 0.25rem;
+}
+
+.space-item:hover {
+  background: #f8fafc;
+}
+
+.space-item.selected {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.space-item-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.space-editor h2 {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.ncc-hints {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: #eff6ff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  border-left: 3px solid var(--primary);
+}
+
+.ncc-hints p + p {
+  margin-top: 0.25rem;
+}
+
+/* Checkboxes */
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.checkbox-label {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.checkbox-label:hover {
+  background: #f8fafc;
+}
+
+.checkbox-label input {
+  margin-top: 0.2rem;
+}
+
+.checkbox-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* Openings */
+.openings-section {
+  margin-top: 1.25rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.opening-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.opening-row select,
+.opening-row input[type="number"],
+.opening-row input[type="text"] {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.connect-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Openings sub-tabs & summary */
+.openings-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sub-tabs {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.sub-tab {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.sub-tab.active {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.summary-full {
+  grid-column: 1 / -1;
+}
+
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.summary-table th,
+.summary-table td {
+  text-align: left;
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.summary-table th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 768px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.opening-row input[type="number"] {
+  width: 70px;
+}
+
+/* Floor plan */
+.plan-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.plan-card canvas,
+.plan-canvas {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 0.75rem;
+  cursor: grab;
+  touch-action: none;
+}
+
+.plan-canvas.dragging {
+  cursor: grabbing;
+}
+
+.legend-hint {
+  margin-left: auto;
+  font-size: 0.8rem;
+}
+
+.plan-legend {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+
+.legend-item.habitable { background: #dbeafe; }
+.legend-item.non-habitable { background: #f3f4f6; }
+.legend-item.wet { background: #cffafe; }
+.legend-item.external { background: #dcfce7; }
+
+/* Compliance */
+.compliance-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .compliance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.compliance-status {
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+.status-pass {
+  background: var(--pass-bg);
+  border: 1px solid #86efac;
+}
+
+.status-fail {
+  background: var(--fail-bg);
+  border: 1px solid #fca5a5;
+}
+
+.issue-title {
+  font-size: 0.9rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.issue-list {
+  list-style: none;
+}
+
+.issue-list li {
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.fail-list li {
+  background: var(--fail-bg);
+  border-left: 3px solid var(--fail);
+}
+
+.warn-list li {
+  background: var(--warn-bg);
+  border-left: 3px solid var(--warn);
+}
+
+.pass-list li {
+  background: #f8fafc;
+  border-left: 3px solid var(--pass);
+}
+
+.issue-list .code {
+  font-family: monospace;
+  font-size: 0.75rem;
+  background: rgba(0,0,0,0.06);
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  margin-right: 0.35rem;
+}
+
+.pass-details {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+}
+
+.pass-details summary {
+  cursor: pointer;
+  color: var(--pass);
+  font-weight: 600;
+}
+
+.ref-list {
+  margin: 1rem 0;
+  padding-left: 1.25rem;
+  font-size: 0.85rem;
+}
+
+.ref-list li {
+  margin-bottom: 0.5rem;
+}
+
+.ncc-ref-card .btn {
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 0.5rem;
+}
+
+/* Footer */
+.footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.footer a {
+  color: var(--primary);
+}
+
+
+.error-box {
+  padding: 2rem;
+  max-width: 600px;
+  margin: 2rem auto;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  border-radius: 10px;
+}
+.error-box h2 { color: #b91c1c; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <p style="padding: 2rem; text-align: center; color: #64748b;">Loading NCC Home Designer...</p>
+  </div>
+  <script>
+/**
+ * NCC 2025 Housing Provisions — key deemed-to-satisfy checks for Class 1a dwellings.
+ * Reference: https://ncc.abcb.gov.au/ncc-2025 (Volume Two / ABCB Housing Provisions)
+ *
+ * DISCLAIMER: This tool provides guidance only. Always verify with a registered
+ * building practitioner and your state/territory adoption schedule.
+ */
+
+const NCC_REFERENCE = {
+  edition: 'NCC 2025',
+  volume: 'Volume Two — Housing Provisions',
+  url: 'https://ncc.abcb.gov.au/ncc-2025',
+};
+
+const SPACE_TYPES = {
+  habitable: 'habitable',
+  nonHabitable: 'non-habitable',
+  wet: 'wet',
+  external: 'external',
+};
+
+const DEFAULT_SPACES = [
+  { id: 'entry-foyer', name: 'Entry Foyer', type: SPACE_TYPES.nonHabitable, defaultLength: 2.0, defaultWidth: 1.8 },
+  { id: 'verandah', name: 'Verandah', type: SPACE_TYPES.external, defaultLength: 6.0, defaultWidth: 2.4 },
+  { id: 'living-room', name: 'Living Room', type: SPACE_TYPES.habitable, defaultLength: 5.0, defaultWidth: 4.0 },
+  { id: 'kitchen', name: 'Kitchen', type: SPACE_TYPES.habitable, defaultLength: 3.6, defaultWidth: 3.0 },
+  { id: 'pantry', name: 'Pantry', type: SPACE_TYPES.nonHabitable, defaultLength: 1.8, defaultWidth: 1.2 },
+  { id: 'powder-room', name: 'Powder Room', type: SPACE_TYPES.wet, defaultLength: 1.8, defaultWidth: 1.5 },
+  { id: 'guest-bedroom', name: 'Guest Bedroom', type: SPACE_TYPES.habitable, defaultLength: 3.2, defaultWidth: 3.0 },
+  { id: 'bedroom-1', name: 'Bedroom 1', type: SPACE_TYPES.habitable, defaultLength: 3.6, defaultWidth: 3.2 },
+  { id: 'bedroom-2', name: 'Bedroom 2', type: SPACE_TYPES.habitable, defaultLength: 3.2, defaultWidth: 3.0 },
+];
+
+const FLOOR_TYPES = [
+  'Concrete slab on ground',
+  'Suspended concrete slab',
+  'Timber floor on stumps/piers',
+  'Steel frame floor system',
+  'Hybrid (slab + timber)',
+];
+
+const ROOF_TYPES = [
+  'Gable — tiled',
+  'Gable — metal sheeting',
+  'Hip — tiled',
+  'Hip — metal sheeting',
+  'Skillion / flat (low pitch)',
+  'Butterfly / dual skillion',
+];
+
+const WINDOW_TYPES = [
+  'Awning',
+  'Sliding',
+  'Double-hung',
+  'Casement',
+  'Fixed glazing',
+  'Louvre',
+  'Bi-fold',
+];
+
+const DOOR_TYPES = [
+  'Solid timber',
+  'Hollow-core',
+  'Glass panel',
+  'Sliding (cavity)',
+  'Bi-fold',
+  'External security',
+  'Cavity slider',
+];
+
+const WALL_TYPES = [
+  'Brick veneer',
+  'Double brick',
+  'Timber frame — clad',
+  'Steel frame — clad',
+  'AAC / Hebel block',
+  'Reverse brick veneer',
+];
+
+const CLADDING_TYPES = [
+  'Brick',
+  'Weatherboard / fibre cement',
+  'Rendered masonry',
+  'Metal cladding',
+  'Stone veneer',
+  'Mixed materials',
+];
+
+const INSULATION_LEVELS = [
+  'Minimum NCC DTS',
+  'Enhanced (NatHERS pathway)',
+  'High performance (7+ stars target)',
+];
+
+const FOUNDATION_TYPES = [
+  'Strip footings',
+  'Pad footings',
+  'Raft slab',
+  'Waffle pod slab',
+  'Screw piers',
+];
+
+/** Minimum ceiling heights (m) — Housing Provisions Part 10.3 */
+const CEILING_HEIGHTS = {
+  habitable: 2.4,
+  kitchen: 2.1,
+  nonHabitable: 2.1,
+  attic: 2.2,
+  stairway: 2.0,
+};
+
+/** Light & ventilation ratios — Part 10.5 & 10.6 */
+const LIGHT_VENT = {
+  windowLightPercent: 10,
+  roofLightPercent: 3,
+  ventilationPercent: 5,
+  boundarySetbackMm: 900,
+};
+
+/** Livable housing — Part H8 (entry & internal doors) */
+const LIVABLE_HOUSING = {
+  minClearOpeningMm: 820,
+  recommendedDoorLeafMm: 870,
+};
+
+function initDefaultPlanLayout(spaces) {
+  let x = 0;
+  let y = 0;
+  let rowH = 0;
+  const maxRowW = 22;
+
+  spaces.forEach((s, i) => {
+    if (s.planX != null && s.planY != null) return;
+    const len = s.length || 3;
+    const wid = s.width || 3;
+    if (i > 0 && x + len > maxRowW) {
+      x = 0;
+      y += rowH + 0.8;
+      rowH = 0;
+    }
+    s.planX = x;
+    s.planY = y;
+    x += len + 0.5;
+    rowH = Math.max(rowH, wid);
+  });
+  return spaces;
+}
+
+function createDefaultSpaces() {
+  const spaces = DEFAULT_SPACES.map((s, i) => ({
+    id: s.id,
+    name: s.name,
+    type: s.type,
+    length: s.defaultLength,
+    width: s.defaultWidth,
+    planX: null,
+    planY: null,
+    ceilingHeight: s.type === SPACE_TYPES.habitable && s.name !== 'Kitchen' ? 2.7
+      : s.type === SPACE_TYPES.habitable ? 2.4
+      : 2.4,
+    windows: s.type === SPACE_TYPES.external ? [] : [{
+      type: 'Awning',
+      width: 1.2,
+      height: 1.2,
+      openableArea: s.type === SPACE_TYPES.habitable ? 0.36 : 0.2,
+      facesBoundary: false,
+      connectsToSpaceId: '',
+    }],
+    doors: s.id === 'entry-foyer' ? [{
+      type: 'Solid timber',
+      width: 870,
+      clearOpening: 820,
+      isExternal: true,
+      isEntry: true,
+      connectsToSpaceId: '__external__',
+    }] : [],
+    order: i,
+  }));
+  return initDefaultPlanLayout(spaces);
+}
+
+function createDefaultProject() {
+  return {
+    name: 'My Home Design',
+    address: '',
+    climateZone: '',
+    storeys: 1,
+    spaces: createDefaultSpaces(),
+    construction: {
+      floorType: FLOOR_TYPES[0],
+      foundationType: FOUNDATION_TYPES[3],
+      roofType: ROOF_TYPES[0],
+      wallType: WALL_TYPES[0],
+      claddingType: CLADDING_TYPES[0],
+      insulationLevel: INSULATION_LEVELS[0],
+      ceilingHeightDefault: 2.7,
+      hasWafflePodSlab: true,
+      hasRoofVentilation: true,
+      hasWallCavity: true,
+      hasVapourBarrier: true,
+      bushfireBAL: 'BAL-LOW',
+      windRegion: 'A',
+      soilClassification: 'M',
+    },
+    notes: '',
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+function areaOf(space) {
+  return (space.length || 0) * (space.width || 0);
+}
+
+function totalWindowLight(space) {
+  return (space.windows || []).reduce((sum, w) => sum + (w.openableArea || 0), 0);
+}
+
+function totalOpenable(space) {
+  return (space.windows || []).reduce((sum, w) => sum + (w.ventilationArea ?? w.openableArea ?? 0), 0);
+}
+
+function minCeilingFor(space) {
+  if (space.type === SPACE_TYPES.external) return null;
+  if (space.name === 'Kitchen') return CEILING_HEIGHTS.kitchen;
+  if (space.type === SPACE_TYPES.habitable) return CEILING_HEIGHTS.habitable;
+  return CEILING_HEIGHTS.nonHabitable;
+}
+
+function validateProject(project) {
+  const issues = [];
+  const warnings = [];
+  const passes = [];
+
+  if (!project || !Array.isArray(project.spaces)) {
+    issues.push({ code: 'INIT-001', message: 'Invalid project data — use Reset to restore defaults.' });
+    return { issues, warnings, passes, summary: { totalSpaces: 0, totalFloorArea: 0, habitableArea: 0, bedroomCount: 0, compliant: false } };
+  }
+
+  const { spaces, construction } = project;
+
+  if (!construction) {
+    issues.push({ code: 'INIT-002', message: 'Construction details missing — use Reset to restore defaults.' });
+    return { issues, warnings, passes, summary: { totalSpaces: spaces.length, totalFloorArea: 0, habitableArea: 0, bedroomCount: 0, compliant: false } };
+  }
+
+  // --- Spaces ---
+  spaces.forEach((space) => {
+    const area = areaOf(space);
+    const label = space.name;
+
+    if (!space.length || !space.width || space.length <= 0 || space.width <= 0) {
+      issues.push({ code: 'DIM-001', space: label, message: `${label}: length and width must be greater than zero.` });
+      return;
+    }
+
+    if (space.length < 1.0 || space.width < 1.0) {
+      warnings.push({ code: 'DIM-W01', space: label, message: `${label}: very small dimensions (${space.length}m × ${space.width}m) — verify usability.` });
+    }
+
+    const minCeil = minCeilingFor(space);
+    if (minCeil !== null && (space.ceilingHeight || 0) < minCeil) {
+      issues.push({
+        code: '10.3.1',
+        space: label,
+        message: `${label}: ceiling height ${space.ceilingHeight}m is below NCC minimum ${minCeil}m (Part 10.3).`,
+        ref: 'Part 10.3 — Room heights',
+      });
+    } else if (minCeil !== null) {
+      passes.push({ code: '10.3.1', space: label, message: `${label}: ceiling height meets Part 10.3.` });
+    }
+
+    if (space.type === SPACE_TYPES.habitable) {
+      const requiredLight = area * (LIGHT_VENT.windowLightPercent / 100);
+      const providedLight = totalWindowLight(space);
+      if (providedLight < requiredLight) {
+        issues.push({
+          code: '10.5.1',
+          space: label,
+          message: `${label}: natural light ${providedLight.toFixed(2)}m² < required ${requiredLight.toFixed(2)}m² (10% of floor area, Part 10.5).`,
+          ref: 'Part 10.5 — Light',
+        });
+      } else {
+        passes.push({ code: '10.5.1', space: label, message: `${label}: natural light provision OK.` });
+      }
+
+      const requiredVent = area * (LIGHT_VENT.ventilationPercent / 100);
+      const providedVent = totalOpenable(space);
+      if (providedVent < requiredVent) {
+        issues.push({
+          code: '10.6.1',
+          space: label,
+          message: `${label}: ventilation ${providedVent.toFixed(2)}m² < required ${requiredVent.toFixed(2)}m² (5% of floor area, Part 10.6).`,
+          ref: 'Part 10.6 — Ventilation',
+        });
+      } else {
+        passes.push({ code: '10.6.1', space: label, message: `${label}: ventilation provision OK.` });
+      }
+    }
+
+    (space.windows || []).forEach((w, wi) => {
+      if (w.facesBoundary && (w.boundaryDistance || 0) < LIGHT_VENT.boundarySetbackMm) {
+        issues.push({
+          code: '10.5.1(3)',
+          space: label,
+          message: `${label} window ${wi + 1}: must be ≥900mm from adjoining allotment boundary (Part 10.5).`,
+          ref: 'Part 10.5 — Light',
+        });
+      }
+    });
+
+    (space.doors || []).forEach((d) => {
+      if (d.isEntry || (d.connectsHabitable && d.onGroundLevel !== false)) {
+        if ((d.clearOpening || d.width || 0) < LIVABLE_HOUSING.minClearOpeningMm) {
+          issues.push({
+            code: 'H8D2',
+            space: label,
+            message: `${label} door: clear opening ${d.clearOpening || d.width}mm < 820mm livable housing minimum.`,
+            ref: 'Part H8 — Livable housing',
+          });
+        }
+      }
+    });
+  });
+
+  // --- Wet areas ---
+  const wetSpaces = spaces.filter((s) => s.type === SPACE_TYPES.wet);
+  if (wetSpaces.length === 0) {
+    warnings.push({ code: 'WET-W01', message: 'No sanitary compartment defined — dwellings require at least one toilet/WC.' });
+  }
+
+  // --- Bedrooms ---
+  const bedrooms = spaces.filter((s) => /bedroom/i.test(s.name) && s.type === SPACE_TYPES.habitable);
+  if (bedrooms.length === 0) {
+    warnings.push({ code: 'BED-W01', message: 'No bedrooms defined in the design.' });
+  }
+
+  // --- Construction basics ---
+  if (!construction.floorType) {
+    issues.push({ code: 'CON-001', message: 'Floor construction type is required.' });
+  }
+  if (!construction.roofType) {
+    issues.push({ code: 'CON-002', message: 'Roof construction type is required.' });
+  }
+  if (!construction.wallType) {
+    issues.push({ code: 'CON-003', message: 'Wall construction type is required.' });
+  }
+  if (!construction.foundationType) {
+    issues.push({ code: 'CON-004', message: 'Foundation type is required.' });
+  }
+
+  if (!construction.hasRoofVentilation) {
+    warnings.push({
+      code: '10.8',
+      message: 'Roof ventilation not specified — NCC 2025 strengthens condensation management (Part 10.8).',
+      ref: 'Part 10.8 — Condensation',
+    });
+  }
+  if (!construction.hasWallCavity) {
+    warnings.push({
+      code: '10.8',
+      message: 'External wall cavity not specified — may be required for DTS compliance in NCC 2025.',
+      ref: 'Part 10.8 — Condensation',
+    });
+  }
+
+  const entryDoors = spaces.flatMap((s) => (s.doors || []).filter((d) => d.isEntry));
+  if (entryDoors.length === 0) {
+    warnings.push({ code: 'H8-W01', message: 'No entry door marked — at least one 820mm clear opening entrance is required (Part H8).' });
+  }
+
+  const totalArea = spaces
+    .filter((s) => s.type !== SPACE_TYPES.external)
+    .reduce((sum, s) => sum + areaOf(s), 0);
+
+  return {
+    issues,
+    warnings,
+    passes,
+    summary: {
+      totalSpaces: spaces.length,
+      totalFloorArea: totalArea,
+      habitableArea: spaces.filter((s) => s.type === SPACE_TYPES.habitable).reduce((sum, s) => sum + areaOf(s), 0),
+      bedroomCount: bedrooms.length,
+      compliant: issues.length === 0,
+    },
+  };
+}
+
+function formatConnection(project, connectsToSpaceId) {
+  if (!connectsToSpaceId || connectsToSpaceId === '') return 'same space / wall';
+  if (connectsToSpaceId === '__external__') return 'external / boundary';
+  const target = (project.spaces || []).find((s) => s.id === connectsToSpaceId);
+  return target ? target.name : 'unknown space';
+}
+
+function summarizeOpenings(project) {
+  const windowCounts = {};
+  const doorCounts = {};
+  const schedule = [];
+
+  (project.spaces || []).forEach((s) => {
+    (s.windows || []).forEach((w, i) => {
+      windowCounts[w.type] = (windowCounts[w.type] || 0) + 1;
+      schedule.push({
+        kind: 'Window',
+        type: w.type,
+        inSpace: s.name,
+        connectsTo: formatConnection(project, w.connectsToSpaceId),
+        size: `${w.width}×${w.height}m`,
+      });
+    });
+    (s.doors || []).forEach((d, i) => {
+      doorCounts[d.type] = (doorCounts[d.type] || 0) + 1;
+      schedule.push({
+        kind: 'Door',
+        type: d.type,
+        inSpace: s.name,
+        connectsTo: formatConnection(project, d.connectsToSpaceId),
+        size: `${d.width}mm`,
+      });
+    });
+  });
+
+  return { windowCounts, doorCounts, schedule };
+}
+
+function exportProjectSummary(project) {
+  const validation = validateProject(project);
+  const lines = [
+    `HOME DESIGN SUMMARY — ${project.name}`,
+    `NCC Reference: ${NCC_REFERENCE.edition} ${NCC_REFERENCE.volume}`,
+    `Generated: ${new Date().toLocaleString()}`,
+    '',
+    '=== CONSTRUCTION ===',
+    `Floor: ${project.construction.floorType}`,
+    `Foundation: ${project.construction.foundationType}`,
+    `Roof: ${project.construction.roofType}`,
+    `Walls: ${project.construction.wallType} / ${project.construction.claddingType}`,
+    `Insulation: ${project.construction.insulationLevel}`,
+    `Storeys: ${project.storeys}`,
+    '',
+    '=== SPACES ===',
+  ];
+
+  project.spaces.forEach((s) => {
+    const area = areaOf(s).toFixed(1);
+    lines.push(`  ${s.name}: ${s.length}m × ${s.width}m = ${area}m² (ceil ${s.ceilingHeight}m)`);
+    (s.windows || []).forEach((w, i) => {
+      const conn = formatConnection(project, w.connectsToSpaceId);
+      lines.push(`    Window ${i + 1}: ${w.type} ${w.width}×${w.height}m, light ${w.openableArea}m² → ${conn}`);
+    });
+    (s.doors || []).forEach((d, i) => {
+      const conn = formatConnection(project, d.connectsToSpaceId);
+      lines.push(`    Door ${i + 1}: ${d.type} ${d.width}mm → ${conn}${d.isEntry ? ' [ENTRY]' : ''}`);
+    });
+  });
+
+  const summary = summarizeOpenings(project);
+  lines.push('', '=== OPENINGS SUMMARY ===');
+  lines.push('Windows by type:');
+  Object.entries(summary.windowCounts).forEach(([t, n]) => lines.push(`  ${t}: ${n}`));
+  if (!Object.keys(summary.windowCounts).length) lines.push('  (none)');
+  lines.push('Doors by type:');
+  Object.entries(summary.doorCounts).forEach(([t, n]) => lines.push(`  ${t}: ${n}`));
+  if (!Object.keys(summary.doorCounts).length) lines.push('  (none)');
+
+  lines.push('', '=== NCC COMPLIANCE ===');
+  lines.push(`Status: ${validation.summary.compliant ? 'PASS (no critical issues)' : 'ISSUES FOUND'}`);
+  validation.issues.forEach((i) => lines.push(`  ✗ [${i.code}] ${i.message}`));
+  validation.warnings.forEach((w) => lines.push(`  ⚠ [${w.code}] ${w.message}`));
+
+  lines.push('', '---');
+  lines.push('This report is for preliminary design guidance only.');
+  lines.push(`Verify against ${NCC_REFERENCE.url} and engage a registered practitioner.`);
+
+  return lines.join('\n');
+}
+
+window.NCCRules = {
+  NCC_REFERENCE,
+  SPACE_TYPES,
+  DEFAULT_SPACES,
+  FLOOR_TYPES,
+  ROOF_TYPES,
+  WINDOW_TYPES,
+  DOOR_TYPES,
+  WALL_TYPES,
+  CLADDING_TYPES,
+  INSULATION_LEVELS,
+  FOUNDATION_TYPES,
+  CEILING_HEIGHTS,
+  LIGHT_VENT,
+  LIVABLE_HOUSING,
+  createDefaultSpaces,
+  createDefaultProject,
+  initDefaultPlanLayout,
+  validateProject,
+  exportProjectSummary,
+  summarizeOpenings,
+  formatConnection,
+};
+
+  </script>
+  <script>
+try {
+const {
+  createDefaultProject,
+  validateProject,
+  exportProjectSummary,
+  summarizeOpenings,
+  initDefaultPlanLayout,
+  NCC_REFERENCE,
+  FLOOR_TYPES,
+  ROOF_TYPES,
+  WINDOW_TYPES,
+  DOOR_TYPES,
+  WALL_TYPES,
+  CLADDING_TYPES,
+  INSULATION_LEVELS,
+  FOUNDATION_TYPES,
+  SPACE_TYPES,
+  LIGHT_VENT,
+  LIVABLE_HOUSING,
+} = window.NCCRules;
+
+const STORAGE_KEY = 'ncc-home-designer-project';
+const MAX_DIMENSION = 9999;
+
+let project;
+let activeTab = 'spaces';
+let openingsSubTab = 'room';
+let selectedSpaceId = null;
+
+const planState = {
+  ppm: 36,
+  pad: 40,
+  dragging: null,
+  dragOffsetX: 0,
+  dragOffsetY: 0,
+  selectedId: null,
+};
+
+function loadProject() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const data = JSON.parse(raw);
+      if (data && Array.isArray(data.spaces) && data.spaces.length > 0 && data.construction) {
+        return normalizeProject(data);
+      }
+      localStorage.removeItem(STORAGE_KEY);
+    }
+  } catch (_) {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+  }
+  return createDefaultProject();
+}
+
+function normalizeProject(data) {
+  initDefaultPlanLayout(data.spaces);
+  data.spaces.forEach((s) => {
+    (s.windows || []).forEach((w) => {
+      if (w.connectsToSpaceId === undefined) w.connectsToSpaceId = '';
+    });
+    (s.doors || []).forEach((d) => {
+      if (d.connectsToSpaceId === undefined) d.connectsToSpaceId = '';
+      if (d.clearOpening === undefined && d.width) d.clearOpening = d.width;
+    });
+  });
+  return data;
+}
+
+function saveProject() {
+  project.updatedAt = new Date().toISOString();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(project));
+}
+
+function uid() {
+  return `space-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
+function getSpace(id) {
+  return project.spaces.find((s) => s.id === id);
+}
+
+function totalArea(space) {
+  return (space.length || 0) * (space.width || 0);
+}
+
+function requiredLight(area) {
+  return (area * LIGHT_VENT.windowLightPercent) / 100;
+}
+
+function requiredVent(area) {
+  return (area * LIGHT_VENT.ventilationPercent) / 100;
+}
+
+function renderLogo() {
+  return `
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="10" fill="currentColor"/>
+        <path d="M20 9L31 18.5V29H24V22H16V29H9V18.5L20 9Z" fill="white"/>
+        <rect x="17" y="22" width="6" height="7" rx="1" fill="currentColor" opacity="0.9"/>
+      </svg>
+    </div>`;
+}
+
+function parseDimension(raw) {
+  const trimmed = String(raw).trim();
+  if (trimmed === '' || trimmed === '.') return null;
+  const val = parseFloat(trimmed);
+  if (Number.isNaN(val)) return null;
+  return Math.min(MAX_DIMENSION, Math.max(0, val));
+}
+
+function refreshSpaceListItem(spaceId) {
+  const space = getSpace(spaceId);
+  if (!space) return;
+  const item = document.querySelector(`.space-item[data-space-id="${spaceId}"]`);
+  if (!item) return;
+  const nameEl = item.querySelector('strong');
+  const dimEl = item.querySelector('.muted');
+  if (nameEl) nameEl.textContent = space.name;
+  if (dimEl) dimEl.textContent = `${space.length}×${space.width}m · ${totalArea(space).toFixed(1)}m²`;
+}
+
+function refreshComputedArea(spaceId) {
+  const space = getSpace(spaceId);
+  const el = document.getElementById('computed-area-val');
+  if (space && el) el.textContent = `${totalArea(space).toFixed(2)} m²`;
+}
+
+function spaceConnectOptions(currentSpaceId, selectedId) {
+  let html = `<option value="" ${!selectedId ? 'selected' : ''}>Same space / wall</option>`;
+  project.spaces.filter((s) => s.id !== currentSpaceId).forEach((s) => {
+    html += `<option value="${s.id}" ${selectedId === s.id ? 'selected' : ''}>${esc(s.name)}</option>`;
+  });
+  html += `<option value="__external__" ${selectedId === '__external__' ? 'selected' : ''}>External / boundary</option>`;
+  return html;
+}
+
+// ─── Render ───────────────────────────────────────────────────────────────────
+
+function render() {
+  const app = document.getElementById('app');
+  const validation = validateProject(project);
+
+  app.innerHTML = `
+    <header class="header">
+      <div class="header-brand">
+        ${renderLogo()}
+        <div>
+          <h1>NCC Home Designer</h1>
+          <p class="subtitle">${NCC_REFERENCE.edition} · ${NCC_REFERENCE.volume}</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="badge ${validation.summary.compliant ? 'badge-pass' : 'badge-fail'}">
+          ${validation.summary.compliant ? '✓ Compliant' : `✗ ${validation.issues.length} issue${validation.issues.length !== 1 ? 's' : ''}`}
+        </span>
+        <button class="btn btn-ghost" id="btn-export">Export</button>
+        <button class="btn btn-ghost" id="btn-reset">Reset</button>
+      </div>
+    </header>
+
+    <section class="project-bar card">
+      <div class="field">
+        <label>Project name</label>
+        <input type="text" id="project-name" value="${esc(project.name)}" />
+      </div>
+      <div class="field">
+        <label>Address / lot</label>
+        <input type="text" id="project-address" value="${esc(project.address)}" placeholder="Optional" />
+      </div>
+      <div class="field field-sm">
+        <label>Storeys</label>
+        <select id="project-storeys">
+          ${[1, 2, 3].map((n) => `<option value="${n}" ${project.storeys === n ? 'selected' : ''}>${n}</option>`).join('')}
+        </select>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="stat-val">${validation.summary.totalFloorArea.toFixed(0)}</span><span class="stat-lbl">m² total</span></div>
+        <div class="stat"><span class="stat-val">${validation.summary.habitableArea.toFixed(0)}</span><span class="stat-lbl">m² habitable</span></div>
+        <div class="stat"><span class="stat-val">${validation.summary.bedroomCount}</span><span class="stat-lbl">bedrooms</span></div>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      ${tabBtn('spaces', 'Spaces & Dimensions')}
+      ${tabBtn('construction', 'Construction Details')}
+      ${tabBtn('openings', 'Windows & Doors')}
+      ${tabBtn('plan', 'Floor Plan')}
+      ${tabBtn('compliance', 'NCC Compliance')}
+    </nav>
+
+    <main class="main">
+      ${activeTab === 'spaces' ? renderSpaces() : ''}
+      ${activeTab === 'construction' ? renderConstruction() : ''}
+      ${activeTab === 'openings' ? renderOpenings() : ''}
+      ${activeTab === 'plan' ? renderPlan() : ''}
+      ${activeTab === 'compliance' ? renderCompliance(validation) : ''}
+    </main>
+
+    <footer class="footer">
+      <p>Guidance tool only — not a substitute for certified plans. Reference:
+        <a href="${NCC_REFERENCE.url}" target="_blank" rel="noopener">${NCC_REFERENCE.url}</a>
+      </p>
+    </footer>
+  `;
+
+  bindEvents();
+  if (activeTab === 'plan') initFloorPlan();
+}
+
+function tabBtn(id, label) {
+  return `<button class="tab ${activeTab === id ? 'active' : ''}" data-tab="${id}">${label}</button>`;
+}
+
+function esc(str) {
+  return String(str ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+
+function renderSpaces() {
+  const space = selectedSpaceId ? getSpace(selectedSpaceId) : project.spaces[0];
+  if (!space && project.spaces.length) selectedSpaceId = project.spaces[0].id;
+
+  return `
+    <div class="layout-split">
+      <aside class="space-list card">
+        <div class="card-header">
+          <h2>Rooms & Spaces</h2>
+          <button class="btn btn-sm btn-primary" id="btn-add-space">+ Add</button>
+        </div>
+        <ul class="spaces">
+          ${project.spaces.map((s) => `
+            <li class="space-item ${s.id === selectedSpaceId ? 'selected' : ''}" data-space-id="${s.id}">
+              <div class="space-item-info">
+                <strong>${esc(s.name)}</strong>
+                <span class="muted">${s.length}×${s.width}m · ${totalArea(s).toFixed(1)}m²</span>
+              </div>
+              <button class="btn-icon btn-delete-space" data-id="${s.id}" title="Delete" ${project.spaces.length <= 1 ? 'disabled' : ''}>×</button>
+            </li>
+          `).join('')}
+        </ul>
+      </aside>
+
+      <section class="space-editor card">
+        ${space ? renderSpaceEditor(space) : '<p class="muted">Add a space to begin.</p>'}
+      </section>
+    </div>
+  `;
+}
+
+function renderSpaceEditor(space) {
+  const area = totalArea(space);
+  return `
+    <h2>Edit: ${esc(space.name)}</h2>
+    <div class="form-grid">
+      <div class="field">
+        <label>Space name</label>
+        <input type="text" class="space-field" data-field="name" data-id="${space.id}" value="${esc(space.name)}" />
+      </div>
+      <div class="field">
+        <label>Classification (NCC)</label>
+        <select class="space-field" data-field="type" data-id="${space.id}">
+          <option value="${SPACE_TYPES.habitable}" ${space.type === SPACE_TYPES.habitable ? 'selected' : ''}>Habitable room</option>
+          <option value="${SPACE_TYPES.nonHabitable}" ${space.type === SPACE_TYPES.nonHabitable ? 'selected' : ''}>Non-habitable</option>
+          <option value="${SPACE_TYPES.wet}" ${space.type === SPACE_TYPES.wet ? 'selected' : ''}>Wet area (bathroom/WC)</option>
+          <option value="${SPACE_TYPES.external}" ${space.type === SPACE_TYPES.external ? 'selected' : ''}>External (verandah, alfresco)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Length (m)</label>
+        <input type="text" inputmode="decimal" class="space-field dim-field" data-field="length" data-id="${space.id}" value="${space.length}" maxlength="7" placeholder="0.0" />
+        <span class="hint">Up to ${MAX_DIMENSION} m</span>
+      </div>
+      <div class="field">
+        <label>Width / breadth (m)</label>
+        <input type="text" inputmode="decimal" class="space-field dim-field" data-field="width" data-id="${space.id}" value="${space.width}" maxlength="7" placeholder="0.0" />
+      </div>
+      <div class="field">
+        <label>Floor area</label>
+        <input type="text" id="computed-area-val" value="${area.toFixed(2)} m²" disabled class="computed" />
+      </div>
+      <div class="field">
+        <label>Ceiling height (m)</label>
+        <input type="text" inputmode="decimal" class="space-field dim-field" data-field="ceilingHeight" data-id="${space.id}" value="${space.ceilingHeight}" maxlength="7" />
+        <span class="hint">Min: 2.4m habitable, 2.1m kitchen/non-hab (Part 10.3)</span>
+      </div>
+    </div>
+    ${space.type === SPACE_TYPES.habitable ? `
+      <div class="ncc-hints">
+        <p>Required natural light: <strong>${requiredLight(area).toFixed(2)} m²</strong> (10% floor area)</p>
+        <p>Required ventilation: <strong>${requiredVent(area).toFixed(2)} m²</strong> (5% floor area)</p>
+      </div>
+    ` : ''}
+  `;
+}
+
+function renderConstruction() {
+  const c = project.construction;
+  return `
+    <div class="card">
+      <h2>Building Construction Details</h2>
+      <p class="intro">Specify the fundamental construction elements for your residence. These details support NCC compliance checks and your design brief.</p>
+
+      <h3 class="section-title">Structure</h3>
+      <div class="form-grid">
+        ${selectField('Foundation', 'foundationType', FOUNDATION_TYPES, c.foundationType)}
+        ${selectField('Floor system', 'floorType', FLOOR_TYPES, c.floorType)}
+        ${selectField('Wall construction', 'wallType', WALL_TYPES, c.wallType)}
+        ${selectField('External cladding', 'claddingType', CLADDING_TYPES, c.claddingType)}
+        ${selectField('Roof type', 'roofType', ROOF_TYPES, c.roofType)}
+        ${selectField('Insulation target', 'insulationLevel', INSULATION_LEVELS, c.insulationLevel)}
+      </div>
+
+      <h3 class="section-title">Site & Environment</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label>Bushfire BAL rating</label>
+          <select class="construction-field" data-field="bushfireBAL">
+            ${['BAL-LOW', 'BAL-12.5', 'BAL-19', 'BAL-29', 'BAL-40', 'BAL-FZ'].map((v) =>
+              `<option value="${v}" ${c.bushfireBAL === v ? 'selected' : ''}>${v}</option>`
+            ).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>Wind region</label>
+          <select class="construction-field" data-field="windRegion">
+            ${['A', 'B', 'C', 'D'].map((v) =>
+              `<option value="${v}" ${c.windRegion === v ? 'selected' : ''}>Region ${v}</option>`
+            ).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>Soil classification (AS 2870)</label>
+          <select class="construction-field" data-field="soilClassification">
+            ${['A', 'S', 'M', 'H1', 'H2', 'E', 'P'].map((v) =>
+              `<option value="${v}" ${c.soilClassification === v ? 'selected' : ''}>Class ${v}</option>`
+            ).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>Default ceiling height (m)</label>
+          <input type="number" class="construction-field" data-field="ceilingHeightDefault" value="${c.ceilingHeightDefault}" min="2.4" step="0.05" />
+        </div>
+      </div>
+
+      <h3 class="section-title">NCC 2025 Condensation & Moisture</h3>
+      <div class="checkbox-grid">
+        ${checkField('Roof ventilation specified', 'hasRoofVentilation', c.hasRoofVentilation, 'Part 10.8 — roof ventilation for condensation control')}
+        ${checkField('External wall cavity / drained cavity', 'hasWallCavity', c.hasWallCavity, 'NCC 2025 DTS wall cavity requirements')}
+        ${checkField('Vapour permeable membrane / barrier', 'hasVapourBarrier', c.hasVapourBarrier, 'Moisture management layer')}
+        ${checkField('Waffle pod / engineered slab', 'hasWafflePodSlab', c.hasWafflePodSlab, 'Common for Class 1a on reactive soils')}
+      </div>
+
+      <h3 class="section-title">Notes</h3>
+      <textarea id="project-notes" rows="4" placeholder="Additional design notes, site constraints, orientation...">${esc(project.notes)}</textarea>
+    </div>
+  `;
+}
+
+function selectField(label, field, options, value) {
+  return `
+    <div class="field">
+      <label>${label}</label>
+      <select class="construction-field" data-field="${field}">
+        ${options.map((o) => `<option value="${esc(o)}" ${value === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
+      </select>
+    </div>
+  `;
+}
+
+function checkField(label, field, checked, hint) {
+  return `
+    <label class="checkbox-label">
+      <input type="checkbox" class="construction-field" data-field="${field}" ${checked ? 'checked' : ''} />
+      <span><strong>${label}</strong><br><span class="hint">${hint}</span></span>
+    </label>
+  `;
+}
+
+function renderOpenings() {
+  if (openingsSubTab === 'summary') {
+    return renderOpeningsSummary();
+  }
+
+  const space = selectedSpaceId ? getSpace(selectedSpaceId) : project.spaces[0];
+
+  return `
+    <div class="openings-layout">
+      <nav class="sub-tabs">
+        <button class="sub-tab active" data-openings-tab="room">By room</button>
+        <button class="sub-tab" data-openings-tab="summary">Summary by type</button>
+      </nav>
+      <div class="layout-split">
+        <aside class="space-list card">
+          <h2>Select space</h2>
+          <ul class="spaces">
+            ${project.spaces.map((s) => `
+              <li class="space-item ${s.id === selectedSpaceId ? 'selected' : ''}" data-space-id="${s.id}">
+                <div class="space-item-info">
+                  <strong>${esc(s.name)}</strong>
+                  <span class="muted">${(s.windows?.length || 0)} win · ${(s.doors?.length || 0)} doors</span>
+                </div>
+              </li>
+            `).join('')}
+          </ul>
+        </aside>
+
+        <section class="card">
+          ${space ? renderOpeningsEditor(space) : ''}
+        </section>
+      </div>
+    </div>
+  `;
+}
+
+function renderOpeningsSummary() {
+  const { windowCounts, doorCounts, schedule } = summarizeOpenings(project);
+
+  return `
+    <div class="openings-layout">
+      <nav class="sub-tabs">
+        <button class="sub-tab" data-openings-tab="room">By room</button>
+        <button class="sub-tab active" data-openings-tab="summary">Summary by type</button>
+      </nav>
+
+      <div class="summary-grid">
+        <div class="card">
+          <h2>Windows by type</h2>
+          ${Object.keys(windowCounts).length ? `
+            <table class="summary-table">
+              <thead><tr><th>Type</th><th>Count</th></tr></thead>
+              <tbody>
+                ${Object.entries(windowCounts).map(([type, count]) =>
+                  `<tr><td>${esc(type)}</td><td>${count}</td></tr>`
+                ).join('')}
+              </tbody>
+            </table>
+          ` : '<p class="muted">No windows defined yet.</p>'}
+        </div>
+
+        <div class="card">
+          <h2>Doors by type</h2>
+          ${Object.keys(doorCounts).length ? `
+            <table class="summary-table">
+              <thead><tr><th>Type</th><th>Count</th></tr></thead>
+              <tbody>
+                ${Object.entries(doorCounts).map(([type, count]) =>
+                  `<tr><td>${esc(type)}</td><td>${count}</td></tr>`
+                ).join('')}
+              </tbody>
+            </table>
+          ` : '<p class="muted">No doors defined yet.</p>'}
+        </div>
+
+        <div class="card summary-full">
+          <h2>Full schedule</h2>
+          ${schedule.length ? `
+            <table class="summary-table">
+              <thead>
+                <tr><th>Kind</th><th>Type</th><th>In space</th><th>Connects to</th><th>Size</th></tr>
+              </thead>
+              <tbody>
+                ${schedule.map((row) => `
+                  <tr>
+                    <td>${row.kind}</td>
+                    <td>${esc(row.type)}</td>
+                    <td>${esc(row.inSpace)}</td>
+                    <td>${esc(row.connectsTo)}</td>
+                    <td>${esc(row.size)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          ` : '<p class="muted">Add windows and doors in the By room tab.</p>'}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderOpeningsEditor(space) {
+  const area = totalArea(space);
+  const lightProvided = (space.windows || []).reduce((s, w) => s + (w.openableArea || 0), 0);
+  const ventProvided = (space.windows || []).reduce((s, w) => s + (w.ventilationArea ?? w.openableArea ?? 0), 0);
+
+  return `
+    <h2>Windows & Doors — ${esc(space.name)}</h2>
+
+    <div class="openings-section">
+      <div class="section-header">
+        <h3>Windows</h3>
+        <button class="btn btn-sm btn-primary" id="btn-add-window" data-id="${space.id}">+ Add window</button>
+      </div>
+      ${space.type === SPACE_TYPES.habitable ? `
+        <p class="ncc-hints">Light: ${lightProvided.toFixed(2)} / ${requiredLight(area).toFixed(2)} m² · Vent: ${ventProvided.toFixed(2)} / ${requiredVent(area).toFixed(2)} m²</p>
+      ` : ''}
+      ${(space.windows || []).length === 0 ? '<p class="muted">No windows defined.</p>' : ''}
+      ${(space.windows || []).map((w, i) => renderWindowRow(space.id, w, i)).join('')}
+    </div>
+
+    <div class="openings-section">
+      <div class="section-header">
+        <h3>Doors</h3>
+        <button class="btn btn-sm btn-primary" id="btn-add-door" data-id="${space.id}">+ Add door</button>
+      </div>
+      <p class="hint">Entry & ground-floor habitable doors: min ${LIVABLE_HOUSING.minClearOpeningMm}mm clear opening (Part H8). Use ${LIVABLE_HOUSING.recommendedDoorLeafMm}mm leaf for single swing doors.</p>
+      ${(space.doors || []).length === 0 ? '<p class="muted">No doors defined.</p>' : ''}
+      ${(space.doors || []).map((d, i) => renderDoorRow(space.id, d, i)).join('')}
+    </div>
+  `;
+}
+
+function renderWindowRow(spaceId, w, index) {
+  return `
+    <div class="opening-row" data-space="${spaceId}" data-index="${index}" data-kind="window">
+      <select class="opening-field" data-prop="type">
+        ${WINDOW_TYPES.map((t) => `<option ${w.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+      </select>
+      <label class="connect-label">In: <strong>${esc(getSpace(spaceId).name)}</strong></label>
+      <label>Connects to
+        <select class="opening-field" data-prop="connectsToSpaceId">${spaceConnectOptions(spaceId, w.connectsToSpaceId || '')}</select>
+      </label>
+      <label>W <input type="number" class="opening-field" data-prop="width" value="${w.width}" min="0.3" step="0.1" max="9999" />m</label>
+      <label>H <input type="number" class="opening-field" data-prop="height" value="${w.height}" min="0.3" step="0.1" max="9999" />m</label>
+      <label>Light <input type="number" class="opening-field" data-prop="openableArea" value="${w.openableArea}" min="0" step="0.01" />m²</label>
+      <label>Vent <input type="number" class="opening-field" data-prop="ventilationArea" value="${w.ventilationArea ?? w.openableArea ?? 0}" min="0" step="0.01" />m²</label>
+      <label class="checkbox-inline"><input type="checkbox" class="opening-field" data-prop="facesBoundary" ${w.facesBoundary ? 'checked' : ''} /> Boundary</label>
+      <button class="btn-icon btn-remove-opening" title="Remove">×</button>
+    </div>
+  `;
+}
+
+function renderDoorRow(spaceId, d, index) {
+  return `
+    <div class="opening-row" data-space="${spaceId}" data-index="${index}" data-kind="door">
+      <select class="opening-field" data-prop="type">
+        ${DOOR_TYPES.map((t) => `<option ${d.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+      </select>
+      <label class="connect-label">In: <strong>${esc(getSpace(spaceId).name)}</strong></label>
+      <label>Connects to
+        <select class="opening-field" data-prop="connectsToSpaceId">${spaceConnectOptions(spaceId, d.connectsToSpaceId || '')}</select>
+      </label>
+      <label>Leaf <input type="number" class="opening-field" data-prop="width" value="${d.width}" min="600" step="10" max="9999" />mm</label>
+      <label>Clear <input type="number" class="opening-field" data-prop="clearOpening" value="${d.clearOpening ?? d.width}" min="600" step="10" max="9999" />mm</label>
+      <label class="checkbox-inline"><input type="checkbox" class="opening-field" data-prop="isEntry" ${d.isEntry ? 'checked' : ''} /> Entry</label>
+      <label class="checkbox-inline"><input type="checkbox" class="opening-field" data-prop="isExternal" ${d.isExternal ? 'checked' : ''} /> External</label>
+      <label class="checkbox-inline"><input type="checkbox" class="opening-field" data-prop="connectsHabitable" ${d.connectsHabitable !== false ? 'checked' : ''} /> Habitable</label>
+      <button class="btn-icon btn-remove-opening" title="Remove">×</button>
+    </div>
+  `;
+}
+
+function renderPlan() {
+  return `
+    <div class="card plan-card">
+      <div class="plan-header">
+        <div>
+          <h2>Floor Plan Layout</h2>
+          <p class="muted">Drag rooms to arrange your layout. Room size reflects length × width from the Spaces tab.</p>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="btn-reset-plan">Reset layout</button>
+      </div>
+      <canvas id="floor-canvas" class="plan-canvas" width="1100" height="560"></canvas>
+      <div class="plan-legend">
+        <span class="legend-item habitable">Habitable</span>
+        <span class="legend-item non-habitable">Non-habitable</span>
+        <span class="legend-item wet">Wet area</span>
+        <span class="legend-item external">External</span>
+        <span class="legend-hint muted">Tip: click and drag a room to reposition</span>
+      </div>
+    </div>
+  `;
+}
+
+function roomPixelRect(space) {
+  return {
+    x: planState.pad + space.planX * planState.ppm,
+    y: planState.pad + space.planY * planState.ppm,
+    w: space.length * planState.ppm,
+    h: space.width * planState.ppm,
+  };
+}
+
+function canvasCoords(canvas, e) {
+  const r = canvas.getBoundingClientRect();
+  const sx = canvas.width / r.width;
+  const sy = canvas.height / r.height;
+  return { x: (e.clientX - r.left) * sx, y: (e.clientY - r.top) * sy };
+}
+
+function hitTestRoom(mx, my) {
+  for (let i = project.spaces.length - 1; i >= 0; i--) {
+    const s = project.spaces[i];
+    const rect = roomPixelRect(s);
+    if (mx >= rect.x && mx <= rect.x + rect.w && my >= rect.y && my <= rect.y + rect.h) {
+      return s;
+    }
+  }
+  return null;
+}
+
+function drawFloorPlanCanvas(canvas) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width;
+  const H = canvas.height;
+
+  ctx.fillStyle = '#f1f5f9';
+  ctx.fillRect(0, 0, W, H);
+
+  // grid
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 1;
+  for (let gx = planState.pad; gx < W; gx += planState.ppm) {
+    ctx.beginPath();
+    ctx.moveTo(gx, planState.pad);
+    ctx.lineTo(gx, H - 24);
+    ctx.stroke();
+  }
+  for (let gy = planState.pad; gy < H - 24; gy += planState.ppm) {
+    ctx.beginPath();
+    ctx.moveTo(planState.pad, gy);
+    ctx.lineTo(W - planState.pad, gy);
+    ctx.stroke();
+  }
+
+  const colors = {
+    [SPACE_TYPES.habitable]: { fill: '#dbeafe', stroke: '#2563eb' },
+    [SPACE_TYPES.nonHabitable]: { fill: '#f3f4f6', stroke: '#6b7280' },
+    [SPACE_TYPES.wet]: { fill: '#cffafe', stroke: '#0891b2' },
+    [SPACE_TYPES.external]: { fill: '#dcfce7', stroke: '#16a34a' },
+  };
+
+  project.spaces.forEach((s) => {
+    const rect = roomPixelRect(s);
+    const color = colors[s.type] || colors[SPACE_TYPES.nonHabitable];
+    const selected = planState.selectedId === s.id || planState.dragging === s.id;
+
+    ctx.fillStyle = color.fill;
+    ctx.strokeStyle = selected ? '#0f172a' : color.stroke;
+    ctx.lineWidth = selected ? 3 : 2;
+    ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+    ctx.strokeRect(rect.x, rect.y, rect.w, rect.h);
+
+    ctx.fillStyle = '#1e293b';
+    ctx.font = 'bold 12px system-ui, sans-serif';
+    const name = s.name.length > 16 ? `${s.name.slice(0, 14)}…` : s.name;
+    ctx.fillText(name, rect.x + 8, rect.y + 18);
+
+    ctx.font = '10px system-ui, sans-serif';
+    ctx.fillStyle = '#475569';
+    ctx.fillText(`${s.length}×${s.width}m`, rect.x + 8, rect.y + 32);
+    ctx.fillText(`${totalArea(s).toFixed(1)} m²`, rect.x + 8, rect.y + 46);
+  });
+
+  ctx.fillStyle = '#64748b';
+  ctx.font = '11px system-ui, sans-serif';
+  const internal = project.spaces.filter((s) => s.type !== SPACE_TYPES.external);
+  ctx.fillText(
+    `Grid: 1 m · Internal area ≈ ${internal.reduce((sum, r) => sum + totalArea(r), 0).toFixed(0)} m² · Drag rooms to arrange`,
+    planState.pad,
+    H - 10
+  );
+}
+
+function initFloorPlan() {
+  const canvas = document.getElementById('floor-canvas');
+  if (!canvas) return;
+
+  initDefaultPlanLayout(project.spaces);
+  drawFloorPlanCanvas(canvas);
+
+  canvas.onmousedown = (e) => {
+    const { x, y } = canvasCoords(canvas, e);
+    const room = hitTestRoom(x, y);
+    if (!room) {
+      planState.selectedId = null;
+      drawFloorPlanCanvas(canvas);
+      return;
+    }
+    planState.dragging = room.id;
+    planState.selectedId = room.id;
+    const rect = roomPixelRect(room);
+    planState.dragOffsetX = x - rect.x;
+    planState.dragOffsetY = y - rect.y;
+    canvas.classList.add('dragging');
+  };
+
+  canvas.onmousemove = (e) => {
+    if (!planState.dragging) return;
+    const space = getSpace(planState.dragging);
+    if (!space) return;
+    const { x, y } = canvasCoords(canvas, e);
+    space.planX = Math.max(0, (x - planState.pad - planState.dragOffsetX) / planState.ppm);
+    space.planY = Math.max(0, (y - planState.pad - planState.dragOffsetY) / planState.ppm);
+    space.planX = Math.round(space.planX * 2) / 2;
+    space.planY = Math.round(space.planY * 2) / 2;
+    drawFloorPlanCanvas(canvas);
+  };
+
+  const endDrag = () => {
+    if (planState.dragging) {
+      saveProject();
+      planState.dragging = null;
+      canvas.classList.remove('dragging');
+    }
+  };
+
+  canvas.onmouseup = endDrag;
+  canvas.onmouseleave = endDrag;
+}
+
+function renderCompliance(validation) {
+  return `
+    <div class="compliance-grid">
+      <div class="card">
+        <h2>NCC Compliance Report</h2>
+        <div class="compliance-status ${validation.summary.compliant ? 'status-pass' : 'status-fail'}">
+          ${validation.summary.compliant
+            ? '<strong>✓ No critical compliance issues detected</strong><p>Review warnings and engage a certifier before construction.</p>'
+            : `<strong>✗ ${validation.issues.length} issue(s) require attention</strong><p>Resolve items below to align with NCC Housing Provisions.</p>`}
+        </div>
+
+        ${validation.issues.length ? `
+          <h3 class="issue-title">Issues</h3>
+          <ul class="issue-list fail-list">
+            ${validation.issues.map((i) => issueItem(i)).join('')}
+          </ul>
+        ` : ''}
+
+        ${validation.warnings.length ? `
+          <h3 class="issue-title">Warnings</h3>
+          <ul class="issue-list warn-list">
+            ${validation.warnings.map((w) => issueItem(w)).join('')}
+          </ul>
+        ` : ''}
+
+        ${validation.passes.length ? `
+          <details class="pass-details">
+            <summary>${validation.passes.length} checks passed</summary>
+            <ul class="issue-list pass-list">
+              ${validation.passes.slice(0, 20).map((p) => `<li>${esc(p.message)}</li>`).join('')}
+              ${validation.passes.length > 20 ? `<li class="muted">…and ${validation.passes.length - 20} more</li>` : ''}
+            </ul>
+          </details>
+        ` : ''}
+      </div>
+
+      <div class="card ncc-ref-card">
+        <h2>NCC 2025 Reference</h2>
+        <ul class="ref-list">
+          <li><strong>Part 10.3</strong> — Room heights (2.4m habitable, 2.1m non-habitable)</li>
+          <li><strong>Part 10.5</strong> — Natural light (10% floor area via windows)</li>
+          <li><strong>Part 10.6</strong> — Ventilation (5% openable area)</li>
+          <li><strong>Part 10.8</strong> — Condensation management (NCC 2025 updates)</li>
+          <li><strong>Part H8</strong> — Livable housing (820mm door clear openings)</li>
+          <li><strong>AS 2870</strong> — Residential slabs and footings (soil class)</li>
+        </ul>
+        <a class="btn btn-primary" href="${NCC_REFERENCE.url}" target="_blank" rel="noopener">Open NCC 2025 →</a>
+      </div>
+    </div>
+  `;
+}
+
+function issueItem(item) {
+  return `<li><span class="code">${esc(item.code)}</span> ${esc(item.message)}${item.ref ? `<br><span class="hint">${esc(item.ref)}</span>` : ''}</li>`;
+}
+
+// ─── Events ───────────────────────────────────────────────────────────────────
+
+function bindEvents() {
+  document.querySelectorAll('.tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTab = btn.dataset.tab;
+      render();
+    });
+  });
+
+  document.getElementById('project-name')?.addEventListener('input', (e) => {
+    project.name = e.target.value;
+    saveProject();
+  });
+  document.getElementById('project-address')?.addEventListener('input', (e) => {
+    project.address = e.target.value;
+    saveProject();
+  });
+  document.getElementById('project-storeys')?.addEventListener('change', (e) => {
+    project.storeys = +e.target.value;
+    saveProject();
+    render();
+  });
+  document.getElementById('project-notes')?.addEventListener('input', (e) => {
+    project.notes = e.target.value;
+    saveProject();
+  });
+
+  document.getElementById('btn-export')?.addEventListener('click', exportDesign);
+  document.getElementById('btn-reset')?.addEventListener('click', () => {
+    if (confirm('Reset to default design? This cannot be undone.')) {
+      project = createDefaultProject();
+      selectedSpaceId = project.spaces[0]?.id;
+      saveProject();
+      render();
+    }
+  });
+
+  document.getElementById('btn-add-space')?.addEventListener('click', () => {
+    const newSpace = {
+      id: uid(),
+      name: 'New Space',
+      type: SPACE_TYPES.habitable,
+      length: 3.0,
+      width: 3.0,
+      planX: null,
+      planY: null,
+      ceilingHeight: 2.7,
+      windows: [{ type: 'Awning', width: 1.2, height: 1.2, openableArea: 0.36, facesBoundary: false, connectsToSpaceId: '' }],
+      doors: [],
+      order: project.spaces.length,
+    };
+    project.spaces.push(newSpace);
+    initDefaultPlanLayout(project.spaces);
+    selectedSpaceId = newSpace.id;
+    saveProject();
+    render();
+  });
+
+  document.querySelectorAll('.space-item').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('.btn-delete-space')) return;
+      selectedSpaceId = el.dataset.spaceId;
+      render();
+    });
+  });
+
+  document.querySelectorAll('.btn-delete-space').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.id;
+      if (project.spaces.length <= 1) return;
+      if (!confirm('Delete this space?')) return;
+      project.spaces = project.spaces.filter((s) => s.id !== id);
+      if (selectedSpaceId === id) selectedSpaceId = project.spaces[0]?.id;
+      saveProject();
+      render();
+    });
+  });
+
+  document.querySelectorAll('.space-field').forEach((el) => {
+    const field = el.dataset.field;
+    const spaceId = el.dataset.id;
+
+    if (field === 'length' || field === 'width' || field === 'ceilingHeight') {
+      el.addEventListener('input', () => {
+        const space = getSpace(spaceId);
+        if (!space) return;
+        if (!/^\d*\.?\d*$/.test(el.value.trim())) return;
+        const val = parseDimension(el.value);
+        if (val !== null) {
+          space[field] = val;
+          saveProject();
+          refreshSpaceListItem(spaceId);
+          if (field === 'length' || field === 'width') refreshComputedArea(spaceId);
+        }
+      });
+      el.addEventListener('blur', () => {
+        const space = getSpace(spaceId);
+        if (!space) return;
+        let val = parseDimension(el.value);
+        if (val === null || val < 0.1) val = 0.1;
+        space[field] = val;
+        el.value = val;
+        saveProject();
+        refreshSpaceListItem(spaceId);
+        refreshComputedArea(spaceId);
+      });
+      return;
+    }
+
+    if (field === 'name') {
+      el.addEventListener('input', () => {
+        const space = getSpace(spaceId);
+        if (!space) return;
+        space.name = el.value;
+        saveProject();
+        refreshSpaceListItem(spaceId);
+      });
+      return;
+    }
+
+    if (field === 'type') {
+      el.addEventListener('change', () => {
+        const space = getSpace(spaceId);
+        if (!space) return;
+        space.type = el.value;
+        saveProject();
+        render();
+      });
+    }
+  });
+
+  document.querySelectorAll('[data-openings-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openingsSubTab = btn.dataset.openingsTab;
+      render();
+    });
+  });
+
+  document.getElementById('btn-reset-plan')?.addEventListener('click', () => {
+    if (!confirm('Reset all room positions to default layout?')) return;
+    project.spaces.forEach((s) => { s.planX = null; s.planY = null; });
+    initDefaultPlanLayout(project.spaces);
+    saveProject();
+    initFloorPlan();
+  });
+
+  document.querySelectorAll('.construction-field').forEach((el) => {
+    const handler = () => {
+      const field = el.dataset.field;
+      project.construction[field] = el.type === 'checkbox' ? el.checked : el.value;
+      saveProject();
+      if (activeTab === 'compliance') render();
+    };
+    el.addEventListener('change', handler);
+    el.addEventListener('input', handler);
+  });
+
+  document.getElementById('btn-add-window')?.addEventListener('click', (e) => {
+    const space = getSpace(e.target.dataset.id);
+    if (!space) return;
+    if (!space.windows) space.windows = [];
+    space.windows.push({ type: 'Awning', width: 1.2, height: 1.2, openableArea: 0.36, ventilationArea: 0.18, facesBoundary: false, connectsToSpaceId: '' });
+    saveProject();
+    render();
+  });
+
+  document.getElementById('btn-add-door')?.addEventListener('click', (e) => {
+    const space = getSpace(e.target.dataset.id);
+    if (!space) return;
+    if (!space.doors) space.doors = [];
+    space.doors.push({ type: 'Solid timber', width: 870, clearOpening: 820, isExternal: false, isEntry: false, connectsHabitable: true, connectsToSpaceId: '' });
+    saveProject();
+    render();
+  });
+
+  document.querySelectorAll('.opening-row').forEach((row) => {
+    const { space: spaceId, index, kind } = row.dataset;
+    const space = getSpace(spaceId);
+    if (!space) return;
+    const collection = kind === 'window' ? space.windows : space.doors;
+    const item = collection[+index];
+    if (!item) return;
+
+    row.querySelectorAll('.opening-field').forEach((el) => {
+      const apply = () => {
+        const prop = el.dataset.prop;
+        if (el.type === 'checkbox') item[prop] = el.checked;
+        else if (el.type === 'number') item[prop] = parseFloat(el.value) || 0;
+        else item[prop] = el.value;
+        saveProject();
+        if (prop === 'connectsToSpaceId' || prop === 'type') render();
+        else if (activeTab === 'compliance') render();
+      };
+      el.addEventListener('change', apply);
+      if (el.type === 'number') el.addEventListener('input', apply);
+    });
+
+    row.querySelector('.btn-remove-opening')?.addEventListener('click', () => {
+      collection.splice(+index, 1);
+      saveProject();
+      render();
+    });
+  });
+}
+
+function exportDesign() {
+  const text = exportProjectSummary(project);
+  const blob = new Blob([text], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${project.name.replace(/\s+/g, '-').toLowerCase()}-ncc-design.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+
+function boot() {
+  if (!window.NCCRules) {
+    throw new Error('Application scripts failed to load. Please open index.html from the ncc-home-designer folder.');
+  }
+  project = loadProject();
+  selectedSpaceId = (project.spaces[0] && project.spaces[0].id) || null;
+  render();
+}
+
+boot();
+
+} catch (err) {
+  console.error(err);
+  document.getElementById('app').innerHTML =
+    '<div class="error-box"><h2>Failed to load</h2><p>' + (err.message || err) + '</p></div>';
+}
+  </script>
+</body>
+</html>
